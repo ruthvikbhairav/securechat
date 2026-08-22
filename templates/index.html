@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecureChat — End-to-End Encrypted Messaging</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>" />
+</head>
+<body>
+  <div id="app">
+    <!-- ===================== Auth Screen ===================== -->
+    <section id="auth-screen" class="screen">
+      <div class="auth-card">
+        <div class="logo">
+          <span class="logo-icon">🔐</span>
+          <h1>SecureChat</h1>
+          <p class="tagline">End-to-End Encrypted Messaging</p>
+        </div>
+
+        <div class="auth-tabs">
+          <button class="tab-btn active" data-tab="login">Login</button>
+          <button class="tab-btn" data-tab="register">Register</button>
+        </div>
+
+        <form id="login-form" class="auth-form active">
+          <input type="text" name="username" placeholder="Username" autocomplete="username" required />
+          <input type="password" name="password" placeholder="Password" autocomplete="current-password" required />
+          <button type="submit" class="btn-primary">Sign In</button>
+          <p class="form-error" id="login-error"></p>
+        </form>
+
+        <form id="register-form" class="auth-form">
+          <input type="text" name="username" placeholder="Username (3-24 alphanumeric)" autocomplete="username" required
+                 pattern="[A-Za-z0-9]{3,24}" title="3-24 alphanumeric characters" />
+          <input type="password" name="password" placeholder="Password (min 6 chars)" autocomplete="new-password" required
+                 minlength="6" />
+          <button type="submit" class="btn-primary">Create Account</button>
+          <p class="form-hint">A new RSA-2048 key pair is generated in your browser.</p>
+          <p class="form-error" id="register-error"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================== Chat Screen ===================== -->
+    <section id="chat-screen" class="screen hidden">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="me-info">
+            <div class="avatar" id="my-avatar"></div>
+            <div>
+              <div class="me-name" id="my-username"></div>
+              <div class="me-status">
+                <span class="status-dot"></span> Encrypted session
+              </div>
+            </div>
+          </div>
+          <button id="logout-btn" class="btn-icon" title="Logout">⏻</button>
+        </div>
+
+        <div class="user-list" id="user-list">
+          <div class="loading">Loading contacts…</div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="key-info">
+            <span>🔑</span>
+            <div>
+              <div>End-to-end encrypted</div>
+              <div class="small">Keys live only in this browser</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="chat-main">
+        <header class="chat-header" id="chat-header">
+          <div class="chat-peer">
+            <div class="avatar" id="peer-avatar"></div>
+            <div>
+              <div class="peer-name" id="peer-name">Select a contact</div>
+              <div class="peer-sub" id="peer-sub">Messages are secured with RSA-OAEP + AES-GCM</div>
+            </div>
+          </div>
+          <button id="clear-btn" class="btn-ghost hidden" title="Delete this thread">🗑</button>
+        </header>
+
+        <div class="messages" id="messages">
+          <div class="empty-state">
+            <div class="empty-icon">💬</div>
+            <p>Select a contact to start chatting.</p>
+            <p class="small">Your messages are encrypted on your device and can only be read by you and your contact.</p>
+          </div>
+        </div>
+
+        <form class="composer" id="composer">
+          <input type="text" id="msg-input" placeholder="Type an encrypted message…" autocomplete="off" disabled />
+          <button type="submit" class="btn-send" disabled>Send ➤</button>
+        </form>
+      </main>
+    </section>
+  </div>
+
+  <script src="/static/js/crypto.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

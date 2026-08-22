@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecureChat — End-to-End Encrypted Messaging</title>
+  <meta name="description" content="Zero-knowledge encrypted messaging. Your private keys never leave your browser." />
+  <link rel="stylesheet" href="/static/css/landing.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>" />
+</head>
+<body>
+
+  <!-- ===================== Nav ===================== -->
+  <nav class="nav">
+    <a href="/" class="nav-logo">
+      <span class="nav-logo-icon">🔐</span>
+      <span>SecureChat</span>
+    </a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#security">Security</a>
+      <a href="/app" class="btn-nav">Launch App →</a>
+    </div>
+  </nav>
+
+  <!-- ===================== Hero ===================== -->
+  <header class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">🔒 Zero-Knowledge Architecture</div>
+      <h1>Messages only <span class="grad">you</span><br />can read.</h1>
+      <p class="hero-sub">
+        SecureChat encrypts every message in your browser before it ever
+        touches our servers. We can't read your messages — even if we wanted to.
+      </p>
+      <div class="hero-cta">
+        <a href="/app" class="btn-primary">Get Started Free</a>
+        <a href="#how" class="btn-secondary">See how it works</a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-item"><span>✓</span> RSA-2048 + AES-GCM 256</div>
+        <div class="trust-item"><span>✓</span> Keys stay in your browser</div>
+        <div class="trust-item"><span>✓</span> No plaintext stored</div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="phone-mock">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="phone-header">
+            <div class="phone-avatar">A</div>
+            <div>
+              <div class="phone-name">Alice</div>
+              <div class="phone-status">🔒 End-to-end encrypted</div>
+            </div>
+          </div>
+          <div class="phone-body">
+            <div class="phone-bubble in">Hey! Can you read this?</div>
+            <div class="phone-bubble out">Only if I have the key 🔑</div>
+            <div class="phone-bubble in">The server can't see it 😎</div>
+            <div class="phone-bubble out">Exactly. Zero-knowledge.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== Features ===================== -->
+  <section class="section" id="features">
+    <div class="section-head">
+      <h2>Why SecureChat?</h2>
+      <p>Real end-to-end encryption, not just a buzzword.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <h3>True E2EE</h3>
+        <p>Every message is encrypted with AES-GCM-256 and sealed with RSA-OAEP-2048. The symmetric key never travels in plaintext.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔑</div>
+        <h3>Device-Local Keys</h3>
+        <p>Your private key is generated and stored in your browser's IndexedDB. It is never uploaded, synced, or backed up to any server.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🙈</div>
+        <h3>Zero-Knowledge Server</h3>
+        <p>Our server is a blind relay. It stores only ciphertext blobs and RSA-wrapped keys — there is nothing to decrypt even if breached.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Hybrid Encryption</h3>
+        <p>RSA for key exchange, AES-GCM for speed. Each message gets a fresh symmetric key, giving you performance without sacrificing security.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌐</div>
+        <h3>Web Crypto Native</h3>
+        <p>Built on the browser's native Web Crypto API — no third-party JS crypto libraries, audited by browser vendors.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🗑️</div>
+        <h3>You're in Control</h3>
+        <p>Delete any thread instantly. Close your browser and your keys vanish with it. No accounts to delete, no data to reclaim.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== How it works ===================== -->
+  <section class="section section-alt" id="how">
+    <div class="section-head">
+      <h2>How it works</h2>
+      <p>Four steps from your keyboard to their screen — fully encrypted.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-icon">🔑</div>
+        <h3>Key Generation</h3>
+        <p>When you register, your browser generates an RSA-2048 key pair. Only the <em>public</em> key is sent to the server.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-icon">✉️</div>
+        <h3>Encrypt & Wrap</h3>
+        <p>Each message gets a fresh AES-256 key. Your text is encrypted, then the AES key is RSA-wrapped for both you and your contact.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-icon">📡</div>
+        <h3>Blind Relay</h3>
+        <p>The server stores ciphertext + wrapped keys. It has no private keys and no plaintext — it literally cannot read your messages.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-icon">🔓</div>
+        <h3>Decrypt Locally</h3>
+        <p>Your browser uses its private key to unwrap the AES key, then decrypts the message. Everything happens client-side.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Security highlight ===================== -->
+  <section class="section" id="security">
+    <div class="security-banner">
+      <div class="security-text">
+        <h2>The server can't read your messages.<br /><span class="grad">That's not a promise — it's math.</span></h2>
+        <p>
+          Traditional apps encrypt data <em>in transit</em> but can read it once it
+          arrives. SecureChat encrypts data <em>before</em> it leaves your device.
+          The server only ever sees random ciphertext. Without your private key —
+          which never leaves your browser — the data is unreadable.
+        </p>
+        <div class="crypto-specs">
+          <div class="spec"><span class="spec-label">Asymmetric</span><span class="spec-val">RSA-OAEP 2048 / SHA-256</span></div>
+          <div class="spec"><span class="spec-label">Symmetric</span><span class="spec-val">AES-GCM 256-bit</span></div>
+          <div class="spec"><span class="spec-label">IV</span><span class="spec-val">96-bit random per message</span></div>
+          <div class="spec"><span class="spec-label">Key storage</span><span class="spec-val">IndexedDB (non-extractable)</span></div>
+        </div>
+      </div>
+      <div class="security-visual">
+        <div class="lock-anim">🔐</div>
+        <div class="lock-label">Private key<br /><span>never uploaded</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CTA ===================== -->
+  <section class="cta-section">
+    <div class="cta-card">
+      <h2>Ready to chat privately?</h2>
+      <p>Create an account in seconds. Your keys are generated instantly — right in your browser.</p>
+      <a href="/app" class="btn-primary btn-lg">Launch SecureChat →</a>
+      <p class="cta-note">No email required · No tracking · Keys never leave your device</p>
+    </div>
+  </section>
+
+  <!-- ===================== Footer ===================== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="nav-logo-icon">🔐</span> SecureChat
+        <p>End-to-end encrypted messaging platform built with Flask, SQLite3 &amp; Web Crypto.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/app">Launch App</a>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#security">Security</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 SecureChat — Demo project. Built for educational purposes.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
